@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Disciplinas Jurídicas - Rebeca Rumo a OAB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-rose: #f9a8d4;
+      --color-vinho-suave: #7b2d26;
+      --color-creme: #fef7ed;
+      --color-text-dark: #171717;
+      --font-family: 'Poppins', sans-serif;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      background-color: var(--color-creme);
+      color: var(--color-text-dark);
+      padding: 1.5rem;
+    }
+    h1 {
+      text-align: center;
+      color: var(--color-vinho-suave);
+      font-weight: 700;
+      margin-bottom: 2rem;
+    }
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .card {
+      background-color: var(--color-rose);
+      border-radius: 1rem;
+      padding: 1rem;
+      color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      text-decoration: none;
+      display: block;
+    }
+    .card:hover {
+      background-color: #f472b6;
+      transform: translateY(-5px);
+    }
+    .card h2 {
+      margin-top: 0.5rem;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+    .card p {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+    .icon {
+      font-size: 2.5rem;
+    }
+    nav {
+      max-width: 900px;
+      margin: 0 auto 2rem auto;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      font-weight: 600;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--color-vinho-suave);
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease;
+    }
+    nav a:hover {
+      background-color: var(--color-rose);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="disciplinas.html">Disciplinas Jurídicas</a>
+    <a href="resumos.html">Resumos e Mapas Mentais</a>
+    <a href="questoes.html">Questões e Simulados</a>
+    <a href="cronograma.html">Cronograma de Estudos</a>
+    <a href="ferramentas.html">Ferramentas</a>
+    <a href="inspiracao.html">Inspiração e Motivação</a>
+  </nav>
+  <h1>Disciplinas Jurídicas</h1>
+  <div class="cards-container">
+    <a class="card" href="constitucional.html">
+      <div class="icon">⚖️</div>
+      <h2>Constitucional</h2>
+      <p>Direitos Fundamentais, Poderes, Controle de Constitucionalidade...</p>
+    </a>
+    <a class="card" href="civil.html">
+      <div class="icon">📜</div>
+      <h2>Civil</h2>
+      <p>Obrigações, Contratos, Família, Sucessões...</p>
+    </a>
+    <a class="card" href="penal.html">
+      <div class="icon">🔒</div>
+      <h2>Penal</h2>
+      <p>Teoria do Crime, Parte Geral e Especial...</p>
+    </a>
+    <a class="card" href="processual-civil.html">
+      <div class="icon">👩‍⚖️</div>
+      <h2>Processual Civil</h2>
+      <p>Jurisdição, Recursos, Execução...</p>
+    </a>
+    <a class="card" href="processual-penal.html">
+      <div class="icon">🚨</div>
+      <h2>Processual Penal</h2>
+      <p>Inquérito, Ação Penal, Provas...</p>
+    </a>
+    <a class="card" href="tributario.html">
+      <div class="icon">🧾</div>
+      <h2>Tributário</h2>
+      <p>Espécies de Tributo, Lançamento, Imunidades...</p>
+    </a>
+    <a class="card" href="administrativo.html">
+      <div class="icon">💼</div>
+      <h2>Administrativo</h2>
+      <p>Atos, Licitações, Poderes da Administração...</p>
+    </a>
+    <a class="card" href="empresarial.html">
+      <div class="icon">📉</div>
+      <h2>Empresarial</h2>
+      <p>Sociedades, Títulos de Crédito, Falência...</p>
+    </a>
+    <a class="card" href="trabalhista.html">
+      <div class="icon">⚙️</div>
+      <h2>Trabalhista</h2>
+      <p>Contrato de Trabalho, FGTS, Jornada...</p>
+    </a>
+    <a class="card" href="filosofia-sociologia.html">
+      <div class="icon">🧠</div>
+      <h2>Filosofia/Sociologia</h2>
+      <p>Teorias da Justiça, Crítica Jurídica...</p>
+    </a>
+    <a class="card" href="internacional.html">
+      <div class="icon">🌐</div>
+      <h2>Internacional</h2>
+      <p>Organizações, Tratados, Privado x Público...</p>
+    </a>
+    <a class="card" href="economia-politica.html">
+      <div class="icon">🧮</div>
+      <h2>Economia/Política</h2>
+      <p>Fundamentos, Políticas Públicas, Estado...</p>
+    </a>
+    <a class="card" href="pesquisa-juridica.html">
+      <div class="icon">📖</div>
+      <h2>Pesquisa Jurídica</h2>
+      <p>Leitura jurídica, Fichamento, Artigos...</p>
+    </a>
+  </div>
+
+
+</body>
+</html>

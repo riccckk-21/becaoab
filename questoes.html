@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Questões e Simulados - Rebeca Rumo a OAB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-rose: #f9a8d4;
+      --color-vinho-suave: #7b2d26;
+      --color-creme: #fef7ed;
+      --color-text-dark: #171717;
+      --font-family: 'Poppins', sans-serif;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      background-color: var(--color-creme);
+      color: var(--color-text-dark);
+      padding: 1.5rem;
+    }
+    h1 {
+      text-align: center;
+      color: var(--color-vinho-suave);
+      font-weight: 700;
+      margin-bottom: 2rem;
+    }
+    nav {
+      max-width: 900px;
+      margin: 0 auto 2rem auto;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      font-weight: 600;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--color-vinho-suave);
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease;
+    }
+    nav a:hover {
+      background-color: var(--color-rose);
+      color: white;
+    }
+    .quiz-container {
+      max-width: 700px;
+      margin: 0 auto;
+      background-color: var(--color-rose);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      color: white;
+    }
+    .question {
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .options {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1rem 0;
+    }
+    .options li {
+      margin-bottom: 0.5rem;
+    }
+    .options input[type="radio"] {
+      margin-right: 0.5rem;
+    }
+    button#submit-quiz {
+      background-color: var(--color-vinho-suave);
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 9999px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button#submit-quiz:hover {
+      background-color: #5a1e17;
+    }
+    .feedback {
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+    .explanation {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="disciplinas.html">Disciplinas Jurídicas</a>
+    <a href="resumos.html">Resumos e Mapas Mentais</a>
+    <a href="questoes.html">Questões e Simulados</a>
+    <a href="cronograma.html">Cronograma de Estudos</a>
+    <a href="ferramentas.html">Ferramentas</a>
+    <a href="inspiracao.html">Inspiração e Motivação</a>
+  </nav>
+  <h1>Questões e Simulados</h1>
+  <div class="quiz-container">
+    <div id="question-container">
+      <div class="question-counter">Questão 1 de 5</div>
+      <div class="question" id="question-text">
+        1. Qual é o princípio fundamental do Direito Constitucional?
+      </div>
+      <ul class="options" id="options-list">
+        <li><label><input type="radio" name="q1" value="a" /> Separação dos Poderes</label></li>
+        <li><label><input type="radio" name="q1" value="b" /> Supremacia da Constituição</label></li>
+        <li><label><input type="radio" name="q1" value="c" /> Legalidade</label></li>
+        <li><label><input type="radio" name="q1" value="d" /> Igualdade</label></li>
+      </ul>
+    </div>
+    <div class="quiz-controls">
+      <button id="prev-btn" disabled>Anterior</button>
+      <button id="next-btn">Próxima</button>
+      <button id="submit-quiz" style="display: none;">Finalizar Quiz</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="explanation" id="explanation" style="display: none;"></div>
+    <div class="score" id="score" style="display: none;"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "1. Qual é o princípio fundamental do Direito Constitucional?",
+        options: [
+          { text: "Separação dos Poderes", correct: false },
+          { text: "Supremacia da Constituição", correct: true },
+          { text: "Legalidade", correct: false },
+          { text: "Igualdade", correct: false }
+        ],
+        explanation: "A Supremacia da Constituição é o princípio fundamental do Direito Constitucional, significando que a Constituição Federal é a norma jurídica suprema, acima de todas as outras leis."
+      },
+      {
+        question: "2. O que é um contrato de trabalho?",
+        options: [
+          { text: "Acordo verbal entre empregador e empregado", correct: false },
+          { text: "Acordo escrito que estabelece direitos e deveres trabalhistas", correct: true },
+          { text: "Documento fiscal", correct: false },
+          { text: "Contrato comercial", correct: false }
+        ],
+        explanation: "O contrato de trabalho é um acordo escrito que estabelece os direitos e deveres entre empregador e empregado, regulado pela CLT (Consolidação das Leis do Trabalho)."
+      },
+      {
+        question: "3. Qual é a pena máxima para homicídio simples no Brasil?",
+        options: [
+          { text: "6 anos", correct: false },
+          { text: "12 anos", correct: false },
+          { text: "20 anos", correct: true },
+          { text: "30 anos", correct: false }
+        ],
+        explanation: "O homicídio simples é previsto no art. 121 do Código Penal, com pena de reclusão de 6 a 20 anos."
+      },
+      {
+        question: "4. O que significa 'due process of law'?",
+        options: [
+          { text: "Processo devido", correct: true },
+          { text: "Lei processual", correct: false },
+          { text: "Direito processual", correct: false },
+          { text: "Procedimento legal", correct: false }
+        ],
+        explanation: "'Due process of law' significa 'processo devido' ou 'devido processo legal', garantindo que ninguém seja privado de seus direitos sem um processo justo."
+      },
+      {
+        question: "5. Qual é o prazo para interposição de recurso de apelação?",
+        options: [
+          { text: "5 dias", correct: false },
+          { text: "10 dias", correct: false },
+          { text: "15 dias", correct: true },
+          { text: "30 dias", correct: false }
+        ],
+        explanation: "O prazo para interposição de apelação é de 15 dias, conforme previsto no art. 1.003 do CPC (Código de Processo Civil)."
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let answers = [];
+    let score = 0;
+
+    const questionContainer = document.getElementById('question-container');
+    const questionCounter = document.querySelector('.question-counter');
+    const questionText = document.getElementById('question-text');
+    const optionsList = document.getElementById('options-list');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const submitBtn = document.getElementById('submit-quiz');
+    const feedbackDiv = document.getElementById('feedback');
+    const explanationDiv = document.getElementById('explanation');
+    const scoreDiv = document.getElementById('score');
+
+    function loadQuestion(index) {
+      const question = questions[index];
+      questionCounter.textContent = `Questão ${index + 1} de ${questions.length}`;
+      questionText.textContent = question.question;
+
+      optionsList.innerHTML = '';
+      question.options.forEach((option, optionIndex) => {
+        const li = document.createElement('li');
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = `q${index}`;
+        input.value = String.fromCharCode(97 + optionIndex); // a, b, c, d
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(` ${option.text}`));
+        li.appendChild(label);
+        optionsList.appendChild(li);
+      });
+
+      // Restore previous answer if exists
+      if (answers[index]) {
+        const selectedOption = document.querySelector(`input[value="${answers[index]}"]`);
+        if (selectedOption) selectedOption.checked = true;
+      }
+
+      prevBtn.disabled = index === 0;
+      nextBtn.style.display = index === questions.length - 1 ? 'none' : 'inline-block';
+      submitBtn.style.display = index === questions.length - 1 ? 'inline-block' : 'none';
+
+      feedbackDiv.textContent = '';
+      explanationDiv.style.display = 'none';
+    }
+
+    function showFeedback(message, color) {
+      feedbackDiv.textContent = message;
+      feedbackDiv.style.color = color;
+    }
+
+    function calculateScore() {
+      score = 0;
+      answers.forEach((answer, index) => {
+        const question = questions[index];
+        const correctOption = question.options.findIndex(opt => opt.correct);
+        const correctAnswer = String.fromCharCode(97 + correctOption);
+        if (answer === correctAnswer) score++;
+      });
+      return score;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const selectedOption = document.querySelector(`input[name="q${currentQuestionIndex}"]:checked`);
+      if (!selectedOption) {
+        showFeedback('Por favor, selecione uma resposta.', 'yellow');
+        return;
+      }
+
+      answers[currentQuestionIndex] = selectedOption.value;
+
+      // Check if answer is correct
+      const question = questions[currentQuestionIndex];
+      const correctOption = question.options.findIndex(opt => opt.correct);
+      const correctAnswer = String.fromCharCode(97 + correctOption);
+      const isCorrect = selectedOption.value === correctAnswer;
+
+      showFeedback(isCorrect ? 'Correto!' : 'Incorreto.', isCorrect ? 'green' : 'red');
+      explanationDiv.textContent = question.explanation;
+      explanationDiv.style.display = 'block';
+
+      if (currentQuestionIndex < questions.length - 1) {
+        // Delay to show feedback
+        setTimeout(() => {
+          currentQuestionIndex++;
+          loadQuestion(currentQuestionIndex);
+        }, 2000);
+      }
+    });
+
+    submitBtn.addEventListener('click', () => {
+      const selectedOption = document.querySelector(`input[name="q${currentQuestionIndex}"]:checked`);
+      if (!selectedOption) {
+        showFeedback('Por favor, selecione uma resposta.', 'yellow');
+        return;
+      }
+
+      answers[currentQuestionIndex] = selectedOption.value;
+
+      // Check if answer is correct
+      const question = questions[currentQuestionIndex];
+      const correctOption = question.options.findIndex(opt => opt.correct);
+      const correctAnswer = String.fromCharCode(97 + correctOption);
+      const isCorrect = selectedOption.value === correctAnswer;
+
+      showFeedback(isCorrect ? 'Correto!' : 'Incorreto.', isCorrect ? 'green' : 'red');
+      explanationDiv.textContent = question.explanation;
+      explanationDiv.style.display = 'block';
+
+      // Delay to show feedback, then show score
+      setTimeout(() => {
+        const finalScore = calculateScore();
+
+        questionContainer.style.display = 'none';
+        document.querySelector('.quiz-controls').style.display = 'none';
+
+        scoreDiv.textContent = `Você acertou ${finalScore} de ${questions.length} questões!`;
+        scoreDiv.style.display = 'block';
+        scoreDiv.style.fontSize = '1.2rem';
+        scoreDiv.style.fontWeight = 'bold';
+        scoreDiv.style.textAlign = 'center';
+        scoreDiv.style.marginTop = '1rem';
+      }, 2000);
+    });
+
+    // Initialize quiz
+    loadQuestion(0);
+  </script>
+</body>
+</html>

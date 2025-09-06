@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cronograma de Estudos - Rebeca Rumo a OAB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-rose: #f9a8d4;
+      --color-vinho-suave: #7b2d26;
+      --color-creme: #fef7ed;
+      --color-text-dark: #171717;
+      --font-family: 'Poppins', sans-serif;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      background-color: var(--color-creme);
+      color: var(--color-text-dark);
+      padding: 1.5rem;
+    }
+    h1 {
+      text-align: center;
+      color: var(--color-vinho-suave);
+      font-weight: 700;
+      margin-bottom: 2rem;
+    }
+    nav {
+      max-width: 900px;
+      margin: 0 auto 2rem auto;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      font-weight: 600;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--color-vinho-suave);
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease;
+    }
+    nav a:hover {
+      background-color: var(--color-rose);
+      color: white;
+    }
+    .planner {
+      max-width: 900px;
+      margin: 0 auto;
+      background-color: var(--color-rose);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      color: white;
+    }
+    .planner h2 {
+      margin-top: 0;
+      font-weight: 600;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .study-block {
+      background-color: var(--color-creme);
+      color: var(--color-vinho-suave);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    .study-block span {
+      font-weight: 600;
+    }
+    .study-block .actions {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+    .study-block .actions button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.2rem;
+      border-radius: 0.25rem;
+      transition: background-color 0.2s ease;
+    }
+    .study-block .actions button:hover {
+      background-color: rgba(123, 45, 38, 0.1);
+    }
+    .study-block .actions .edit-btn {
+      color: var(--color-vinho-suave);
+    }
+    .study-block .actions .delete-btn {
+      color: #dc2626;
+    }
+    button#add-block {
+      background-color: var(--color-vinho-suave);
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 9999px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 1rem;
+    }
+    button#add-block:hover {
+      background-color: #5a1e17;
+    }
+    input[type="text"], input[type="time"] {
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      border: none;
+      margin-right: 0.5rem;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="disciplinas.html">Disciplinas Jurídicas</a>
+    <a href="resumos.html">Resumos e Mapas Mentais</a>
+    <a href="questoes.html">Questões e Simulados</a>
+    <a href="cronograma.html">Cronograma de Estudos</a>
+    <a href="ferramentas.html">Ferramentas</a>
+    <a href="inspiracao.html">Inspiração e Motivação</a>
+  </nav>
+  <h1>Cronograma de Estudos</h1>
+  <div class="planner">
+    <h2>Blocos de Estudo</h2>
+    <div id="blocks-container">
+      <!-- Blocos de estudo aparecerão aqui -->
+    </div>
+    <label for="subject-input" class="sr-only">Disciplina</label>
+    <input type="text" id="subject-input" placeholder="Disciplina (ex: Direito Penal)" aria-label="Disciplina" />
+    <label for="duration-input" class="sr-only">Duração</label>
+    <input type="time" id="duration-input" aria-label="Duração" />
+    <button id="add-block">Adicionar Bloco</button>
+  </div>
+
+  <script>
+    const blocksContainer = document.getElementById('blocks-container');
+    const subjectInput = document.getElementById('subject-input');
+    const durationInput = document.getElementById('duration-input');
+    const addBlockButton = document.getElementById('add-block');
+
+    let blocks = JSON.parse(localStorage.getItem('studyBlocks') || '[]');
+
+    function createBlock(subject, duration, index) {
+      const block = document.createElement('div');
+      block.className = 'study-block';
+      block.innerHTML = `
+        <span>${subject} - ${duration} horas</span>
+        <div class="actions">
+          <button class="edit-btn" title="Editar">✏️</button>
+          <button class="delete-btn" title="Excluir">🗑️</button>
+        </div>
+      `;
+
+      // Edit functionality
+      block.querySelector('.edit-btn').addEventListener('click', () => {
+        const newSubject = prompt('Editar disciplina:', subject);
+        const newDuration = prompt('Editar duração (horas):', duration);
+        if (newSubject && newDuration) {
+          blocks[index] = { subject: newSubject, duration: newDuration };
+          saveBlocks();
+          renderBlocks();
+        }
+      });
+
+      // Delete functionality
+      block.querySelector('.delete-btn').addEventListener('click', () => {
+        if (confirm('Tem certeza que deseja excluir este bloco de estudo?')) {
+          blocks.splice(index, 1);
+          saveBlocks();
+          renderBlocks();
+        }
+      });
+
+      return block;
+    }
+
+    function renderBlocks() {
+      blocksContainer.innerHTML = '';
+      blocks.forEach((block, index) => {
+        const blockElement = createBlock(block.subject, block.duration, index);
+        blocksContainer.appendChild(blockElement);
+      });
+    }
+
+    function saveBlocks() {
+      localStorage.setItem('studyBlocks', JSON.stringify(blocks));
+    }
+
+    addBlockButton.addEventListener('click', () => {
+      const subject = subjectInput.value.trim();
+      const duration = durationInput.value;
+      if (!subject || !duration) {
+        alert('Por favor, preencha a disciplina e a duração.');
+        return;
+      }
+      blocks.push({ subject, duration });
+      saveBlocks();
+      renderBlocks();
+      subjectInput.value = '';
+      durationInput.value = '';
+    });
+
+    // Initial render
+    renderBlocks();
+  </script>
+</body>
+</html>

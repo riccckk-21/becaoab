@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rebeca Rumo a OAB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-rose: #f9a8d4;
+      --color-rose-dark: #f472b6;
+      --color-vinho-suave: #7b2d26;
+      --color-azul-petroleo: #1e3a8a;
+      --color-creme: #fef7ed;
+      --color-text-light: #f3f4f6;
+      --color-text-dark: #171717;
+      --font-family: 'Poppins', sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      background-color: var(--color-creme);
+      color: var(--color-text-dark);
+      transition: background-color 0.3s, color 0.3s;
+    }
+    body.dark {
+      background-color: #1f2937;
+      color: var(--color-text-light);
+    }
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #1f2937;
+        color: var(--color-text-light);
+      }
+      body.auto-dark {
+        background-color: #1f2937;
+        color: var(--color-text-light);
+      }
+    }
+    header {
+      max-width: 900px;
+      margin: 2rem auto 3rem auto;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--color-vinho-suave);
+    }
+    header p {
+      font-style: italic;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    button#start-study {
+      background-color: var(--color-rose);
+      color: white;
+      font-weight: 600;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 9999px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      font-size: 1.1rem;
+    }
+    button#start-study:hover {
+      background-color: var(--color-rose-dark);
+      transform: scale(1.05);
+    }
+    nav {
+      max-width: 900px;
+      margin: 0 auto 2rem auto;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      font-weight: 600;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--color-vinho-suave);
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease;
+    }
+    nav a:hover {
+      background-color: var(--color-rose);
+      color: white;
+    }
+    section.features {
+      max-width: 900px;
+      margin: 0 auto 3rem auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background-color: var(--color-rose);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      color: white;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transition: background-color 0.3s ease;
+      cursor: default;
+    }
+    .feature-card.blue {
+      background-color: var(--color-azul-petroleo);
+    }
+    .feature-card.creme {
+      background-color: var(--color-creme);
+      color: var(--color-vinho-suave);
+      box-shadow: 0 4px 8px rgba(123, 45, 38, 0.3);
+    }
+    .feature-card.pink {
+      background-color: #fbcfe8;
+      color: var(--color-vinho-suave);
+      box-shadow: 0 4px 8px rgba(123, 45, 38, 0.3);
+    }
+    .feature-card span {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+    .dark-mode-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--color-rose);
+      border: none;
+      border-radius: 9999px;
+      padding: 0.5rem 1rem;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      transition: background-color 0.3s ease;
+      z-index: 1000;
+    }
+    .dark-mode-toggle:hover {
+      background-color: var(--color-rose-dark);
+    }
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      header p {
+        font-size: 1.1rem;
+      }
+      section.features {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Alternar entre modo claro e escuro">Modo Escuro</button>
+  <header>
+    <h1>Rebeca Rumo a OAB</h1>
+    <p>Direito se estuda com paixão 💼❤️</p>
+    <button id="start-study" aria-label="Iniciar jornada de estudos jurídicos">Começar a Estudar</button>
+  </header>
+  <nav aria-label="Navegação principal do site">
+    <a href="disciplinas.html" aria-label="Ir para página de Disciplinas Jurídicas">Disciplinas Jurídicas</a>
+    <a href="resumos.html" aria-label="Ir para página de Resumos e Mapas Mentais">Resumos e Mapas Mentais</a>
+    <a href="questoes.html" aria-label="Ir para página de Questões e Simulados">Questões e Simulados</a>
+    <a href="cronograma.html" aria-label="Ir para página de Cronograma de Estudos">Cronograma de Estudos</a>
+    <a href="ferramentas.html" aria-label="Ir para página de Ferramentas">Ferramentas</a>
+    <a href="inspiracao.html" aria-label="Ir para página de Inspiração e Motivação">Inspiração e Motivação</a>
+  </nav>
+  <section class="features" aria-label="Recursos principais do site">
+    <div class="feature-card creme" role="article" aria-labelledby="feature-1">
+      <span>📚</span>
+      <h2 id="feature-1">Todas as matérias do curso</h2>
+    </div>
+    <div class="feature-card blue" role="article" aria-labelledby="feature-2">
+      <span>🧠</span>
+      <h2 id="feature-2">Resumos e mapas mentais</h2>
+    </div>
+    <div class="feature-card creme" role="article" aria-labelledby="feature-3">
+      <span>❓</span>
+      <h2 id="feature-3">Questões comentadas</h2>
+    </div>
+    <div class="feature-card pink" role="article" aria-labelledby="feature-4">
+      <span>📅</span>
+      <h2 id="feature-4">Cronograma de estudos</h2>
+    </div>
+  </section>
+
+  <script>
+    const toggleButton = document.getElementById('darkModeToggle');
+    const startStudyButton = document.getElementById('start-study');
+
+    toggleButton.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      if(document.body.classList.contains('dark')) {
+        toggleButton.textContent = 'Modo Claro';
+      } else {
+        toggleButton.textContent = 'Modo Escuro';
+      }
+    });
+
+    // Keyboard navigation support
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        if (document.activeElement === toggleButton) {
+          event.preventDefault();
+          toggleButton.click();
+        } else if (document.activeElement === startStudyButton) {
+          event.preventDefault();
+          startStudyButton.click();
+        }
+      }
+    });
+
+    // Focus management for better accessibility
+    const navLinks = document.querySelectorAll('nav a');
+    navLinks.forEach(link => {
+      link.addEventListener('focus', () => {
+        link.style.outline = '2px solid var(--color-vinho-suave)';
+      });
+      link.addEventListener('blur', () => {
+        link.style.outline = 'none';
+      });
+    });
+  </script>
+</body>
+</html>
